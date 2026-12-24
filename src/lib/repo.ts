@@ -79,12 +79,12 @@ function cloudRepo<T extends Base>(table: TableName): Repo<T> {
       return (data ?? []) as T[];
     },
     async create(input) {
-      const { data, error } = await db().from(table).insert(input).select().single();
+      const { data, error } = await (db().from(table) as any).insert(input).select().single();
       if (error) fail(error);
       return data as T;
     },
     async update(id, patch) {
-      const { data, error } = await db().from(table).update(patch).eq('id', id).select().single();
+      const { data, error } = await (db().from(table) as any).update(patch).eq('id', id).select().single();
       if (error) fail(error);
       return data as T;
     },
